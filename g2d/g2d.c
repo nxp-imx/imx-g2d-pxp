@@ -744,6 +744,12 @@ int g2d_copy(void *handle, struct g2d_buf *d, struct g2d_buf* s, int size)
 		return -1;
 	}
 
+	if (size <= 0 || size > d->buf_size || size > s->buf_size) {
+		g2d_printf("%s: invalid size %d (dst_size=%d, src_size=%d)\n",
+			   __func__, size, d->buf_size, s->buf_size);
+		return -1;
+	}
+
 	memset(&pxp_conf, 0, sizeof(struct pxp_config_data));
 
 	src_param = &(pxp_conf.s0_param);
