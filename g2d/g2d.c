@@ -487,13 +487,11 @@ int g2d_make_current(void *handle, enum g2d_hardware_type type)
 	switch(type) {
 #if ENABLE_HARDWARE_VERSION == 1
 	case G2D_HARDWARE_PXP_V1:
-		context->current_type = type;
-		break;
 #elif ENABLE_HARDWARE_VERSION == 2
 	case G2D_HARDWARE_PXP_V2:
+#endif
 		context->current_type = type;
 		break;
-#endif
 	default:
 		g2d_printf("%s: unsupported hardware type %d\n", __func__, type);
 		return -1;
@@ -516,13 +514,11 @@ int g2d_query_hardware(void *handle, enum g2d_hardware_type type, int *available
 	{
 #if ENABLE_HARDWARE_VERSION == 1
 	case G2D_HARDWARE_PXP_V1:
-		*available = 1;
-		break;
 #elif ENABLE_HARDWARE_VERSION == 2
 	case G2D_HARDWARE_PXP_V2:
+#endif
 		*available = 1;
 		break;
-#endif
 	default:
 		*available = 0;
 		break;

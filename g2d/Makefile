@@ -19,12 +19,10 @@ libdir ?= "/usr/lib"
 
 ifeq ($(PLATFORM), $(findstring $(PLATFORM), $(INCLUDE_LIST)))
 
-ifeq ($(PLATFORM), IMX93)
-	CFLAGS += -DENABLE_HARDWARE_VERSION=1
-endif
-
 ifeq ($(PLATFORM), IMX943)
 	CFLAGS += -DENABLE_HARDWARE_VERSION=2
+else
+	CFLAGS += -DENABLE_HARDWARE_VERSION=1
 endif
 
 all: $(LIBNAME).so
