@@ -859,7 +859,7 @@ int g2d_clear(void *handle, struct g2d_surface *area)
 	out_param->width  = area->right - area->left;
 	out_param->height = area->bottom - area->top;
 	out_param->stride = area->stride * g2d_get_bpp(area->format) >> 3;
-	out_param->paddr  = area->planes[0] + (area->top * area->stride + area->left)*(g2d_get_bpp(area->format) >> 3);
+	out_param->paddr  = area->planes[0] + ((unsigned long long)area->top * area->stride + area->left) * (g2d_get_bpp(area->format) >> 3);
 
 	pxp_conf.proc_data.fill_en = 1;
 	pxp_conf.proc_data.bgcolor = area->clrcolor;
@@ -1012,14 +1012,14 @@ int g2d_blit_wrap(void *handle, struct g2d_surface *src, struct g2d_surface *dst
 
 	out_param->width = dst->right - dst->left;
 	out_param->height = dst->bottom - dst->top;
-	out_param->paddr = dst->planes[0] + (dst->top * dst->stride + dst->left)*(g2d_get_bpp(dst->format) >> 3);
+	out_param->paddr = dst->planes[0] + ((unsigned long long)dst->top * dst->stride + dst->left) * (g2d_get_bpp(dst->format) >> 3);
 
 	if (context->blending && (src->rot == G2D_ROTATION_0)) {
 		third_param = &(pxp_conf.ol_param[0]);
 		g2d_fill_param(third_param, dst);
 		third_param->width = dst->right - dst->left;
 		third_param->height = dst->bottom - dst->top;
-		third_param->paddr = dst->planes[0] + (dst->top * dst->stride + dst->left)*(g2d_get_bpp(dst->format) >> 3);
+		third_param->paddr = dst->planes[0] + ((unsigned long long)dst->top * dst->stride + dst->left) * (g2d_get_bpp(dst->format) >> 3);
 	}
 	switch (dst->rot) {
 	case G2D_ROTATION_0:
