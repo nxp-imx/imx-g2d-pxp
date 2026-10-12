@@ -620,7 +620,14 @@ int g2d_cache_op(struct g2d_buf *buf, enum g2d_cache_mode op)
     mem_flush.dmabuf_fd = dma_buf_ptr->dmafd;
     mem_flush.type = type;
 
+    pthread_mutex_lock(&lock);
+    if (fd < 0) {
+        pthread_mutex_unlock(&lock);
+        g2d_printf("%s: device not opened\n", __func__);
+        return G2D_STATUS_FAIL;
+    }
     ret = ioctl(fd, PXP_IOC_FLUSH_PHYMEM, &mem_flush);
+    pthread_mutex_unlock(&lock);
     if (ret < 0) {
         g2d_printf("%s: failed to handle buffer cache\n", __func__);
         return G2D_STATUS_FAIL;
