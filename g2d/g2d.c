@@ -1464,8 +1464,14 @@ struct g2d_buf *g2d_alloc(int size, int cacheable)
 {
     struct g2d_buf *buf;
     struct dma_buf * dma_buf_ptr = NULL;
-    size_t alignedSize = __PAGE_ALIGN(size);
+    size_t alignedSize;
     int devfd = cacheable ? devfdc : devfdu;
+
+    if (size <= 0) {
+        g2d_printf("%s: invalid size %d\n", __FUNCTION__, size);
+        return NULL;
+    }
+    alignedSize = __PAGE_ALIGN(size);
 
     dma_buf_ptr = (struct dma_buf *)calloc(1, sizeof(struct dma_buf));
     if (!dma_buf_ptr) {
