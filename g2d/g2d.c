@@ -1468,6 +1468,10 @@ struct g2d_buf *g2d_alloc(int size, int cacheable)
     int devfd = cacheable ? devfdc : devfdu;
 
     dma_buf_ptr = (struct dma_buf *)calloc(1, sizeof(struct dma_buf));
+    if (!dma_buf_ptr) {
+        g2d_printf("%s: calloc dma_buf failed\n", __FUNCTION__);
+        return NULL;
+    }
     dma_buf_ptr->cacheable = cacheable;
 
     if (dmabuf_heap_alloc(devfd, alignedSize, 0, &dma_buf_ptr->dmafd)) {
@@ -1536,6 +1540,10 @@ struct g2d_buf * g2d_buf_from_fd(int fd)
 	int ret;
 
 	dma_buf_ptr = (struct dma_buf *)calloc(1, sizeof(struct dma_buf));
+	if (!dma_buf_ptr) {
+		g2d_printf("%s: calloc dma_buf failed\n", __FUNCTION__);
+		return NULL;
+	}
 	dma_buf_ptr->dmafd = -1;
 
 	ret = dmabuf_get_phys(fd, &dma_buf_ptr->paddr);
