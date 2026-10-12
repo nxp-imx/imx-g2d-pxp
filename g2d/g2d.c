@@ -1495,8 +1495,8 @@ struct g2d_buf *g2d_alloc(int size, int cacheable)
 
     buf->buf_handle = (void *)dma_buf_ptr;
     buf->buf_vaddr = dma_buf_ptr->vaddr;
-    buf->buf_paddr = (int)dma_buf_ptr->paddr;
-    buf->buf_size = (int)dma_buf_ptr->size;
+    buf->buf_paddr = dma_buf_ptr->paddr;
+    buf->buf_size = dma_buf_ptr->size;
 
     return buf;
 
