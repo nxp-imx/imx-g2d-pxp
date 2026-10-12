@@ -900,7 +900,7 @@ int g2d_blit_wrap(void *handle, struct g2d_surface *src, struct g2d_surface *dst
 
 		if(!src->planes[0])
 		{
-			g2d_printf("%s: Invalid src planes[0] pointer=0x%" PRIx64 " !\n", __FUNCTION__, (uint64_t)src->planes[0]);
+			g2d_printf("%s: Invalid src planes[0] pointer!\n", __FUNCTION__);
 			return -1;
 		}
 	} else {
@@ -920,7 +920,7 @@ int g2d_blit_wrap(void *handle, struct g2d_surface *src, struct g2d_surface *dst
 
 	if(!dst->planes[0])
 	{
-		g2d_printf("%s: Invalid dst planes[0] pointer=0x%" PRIx64 " !\n", __FUNCTION__, (uint64_t)dst->planes[0]);
+		g2d_printf("%s: Invalid dst planes[0] pointer!\n", __FUNCTION__);
 		return -1;
 	}
 
