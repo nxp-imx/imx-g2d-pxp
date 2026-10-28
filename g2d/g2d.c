@@ -585,8 +585,7 @@ int g2d_query_cap(void *handle, enum g2d_cap_mode cap, int *enable)
 	case G2D_WARPING:
 		return G2D_STATUS_NOT_SUPPORTED;
 	default:
-		g2d_printf("%s: unsupported capability %d\n", __func__, cap);
-		return -1;
+		break;
 	}
 
 	return 0;
@@ -650,8 +649,7 @@ int g2d_enable(void *handle, enum g2d_cap_mode cap)
 		return G2D_STATUS_NOT_SUPPORTED;
 	/*TODO PXP doesn't support dithering yet */
 	default:
-		g2d_printf("%s: unknown cap %d request\n", __func__, cap);
-		return -1;
+		break;
 	}
 
 	return 0;
@@ -674,8 +672,7 @@ int g2d_disable(void *handle, enum g2d_cap_mode cap)
 		context->global_alpha_enable = 0;
 		break;
 	default:
-		g2d_printf("%s: unknown cap %d request\n", __func__, cap);
-		return -1;
+		break;
 	}
 
 	return 0;
